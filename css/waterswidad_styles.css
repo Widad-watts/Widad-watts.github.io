@@ -1,0 +1,1181 @@
+@charset "utf-8";
+
+/*
+   Know Widad Waters: The journey behind the resume
+
+   Author:   Widad Waters
+   Date:     December 18, 2026
+
+   Filename: waterswidad_styles.css
+
+   Main screen style sheet for every page of the site.
+   The design is mobile first: base styles target phones, and the
+   media queries near the end add tablet and desktop layouts.
+
+   Contents
+     1.  Color and font variables
+     2.  Reset and base styles
+     3.  Shared header and navigation
+     4.  Buttons and links
+     5.  Shared footer
+     6.  Home page
+     7.  About Me page (profile card, tabs, columns, dogs, lightbox)
+     8.  My Journey page (timeline and table)
+     9.  Contact page (web form)
+    10.  Animations and transitions
+    11.  Tablet styles (641px and up)
+    12.  Desktop styles (961px and up)
+    13.  Reduced motion
+*/
+
+
+/* ==========================================
+   1. Color and Font Variables (style tile)
+   ========================================== */
+
+:root {
+   --blue: #2B4C9B;
+   --blue-dark: #1E3770;
+   --lavender: #E6DDF7;
+   --lavender-soft: #F4EFFC;
+   --black: #1A1A1A;
+   --white: #FFFFFF;
+   --heading-font: "Poppins", "Segoe UI", Arial, sans-serif;
+   --body-font: "Open Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+   --radius: 14px;
+   --shadow: 0 6px 18px rgba(43, 76, 155, 0.15);
+}
+
+
+/* ==========================================
+   2. Reset and Base Styles
+   ========================================== */
+
+*, *::before, *::after {
+   box-sizing: border-box;
+}
+
+html, body, h1, h2, h3, p, ul, ol, li, figure, dl, dd, fieldset {
+   margin: 0;
+   padding: 0;
+}
+
+body {
+   background-color: var(--white);
+   color: var(--black);
+   font-family: var(--body-font);
+   font-size: 16px;
+   line-height: 1.5;
+}
+
+/* Footer stays at the bottom of the window on short pages */
+body:not(.layout) {
+   display: -webkit-flex;
+   display: flex;
+   -webkit-flex-direction: column;
+   flex-direction: column;
+   min-height: 100vh;
+}
+
+body:not(.layout) > main {
+   -webkit-flex: 1 0 auto;
+   flex: 1 0 auto;
+}
+
+h1, h2, h3 {
+   font-family: var(--heading-font);
+   font-weight: 600;
+   line-height: 1.2;
+   color: var(--blue);
+}
+
+h1 { font-size: 2em; }
+h2 { font-size: 1.5em; margin-bottom: 0.6em; }
+h3 { font-size: 1.15em; margin-bottom: 0.4em; }
+
+p {
+   margin-bottom: 1em;
+}
+
+img {
+   display: block;
+   max-width: 100%;
+   height: auto;
+}
+
+ul {
+   list-style: none;
+}
+
+/* Keep lines of text to a comfortable reading width */
+.wrap {
+   width: 92%;
+   max-width: 1100px;
+   margin: 0 auto;
+}
+
+/* Lavender bands separate the sections of each page */
+.band {
+   padding: 48px 0;
+}
+
+.band.lavender {
+   background-color: var(--lavender-soft);
+}
+
+/* Skip link lets keyboard users jump past the navigation */
+a.skip {
+   position: absolute;
+   left: -9999px;
+   top: 0;
+   background: var(--white);
+   color: var(--blue);
+   padding: 8px 14px;
+   z-index: 100;
+}
+
+a.skip:focus {
+   left: 10px;
+   top: 10px;
+}
+
+/* Visible focus outline for keyboard users */
+a:focus-visible, button:focus-visible, summary:focus-visible,
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+   outline: 3px solid #8E6BD8;
+   outline-offset: 3px;
+}
+
+
+/* ==========================================
+   3. Shared Header and Navigation
+   ========================================== */
+
+/* Header stays at the top of the window while scrolling */
+header#siteheader {
+   position: -webkit-sticky;
+   position: sticky;
+   top: 0;
+   z-index: 50;
+   background-color: var(--blue);
+   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+header#siteheader .wrap {
+   display: -webkit-flex;
+   display: flex;
+   -webkit-flex-flow: row wrap;
+   flex-flow: row wrap;
+   -webkit-justify-content: space-between;
+   justify-content: space-between;
+   -webkit-align-items: center;
+   align-items: center;
+   padding: 12px 0;
+}
+
+a.brand {
+   text-decoration: none;
+   color: var(--white);
+}
+
+a.brand span.name {
+   display: block;
+   font-family: var(--heading-font);
+   font-weight: 700;
+   font-size: 1.35em;
+   letter-spacing: 0.5px;
+}
+
+a.brand span.tagline {
+   display: block;
+   font-style: italic;
+   font-size: 0.85em;
+   color: var(--lavender);
+}
+
+/* Navicon button is only shown on phones */
+button#navicon {
+   background: transparent;
+   border: 2px solid var(--lavender);
+   border-radius: 8px;
+   color: var(--white);
+   cursor: pointer;
+   font: 600 0.9em var(--heading-font);
+   padding: 6px 12px;
+}
+
+button#navicon span.bars {
+   display: inline-block;
+   width: 18px;
+   height: 12px;
+   margin-right: 6px;
+   vertical-align: -1px;
+   border-top: 2px solid var(--white);
+   border-bottom: 2px solid var(--white);
+   position: relative;
+}
+
+button#navicon span.bars::after {
+   content: "";
+   position: absolute;
+   left: 0;
+   right: 0;
+   top: 3px;
+   border-top: 2px solid var(--white);
+}
+
+/* Phone menu: hidden until the navicon is clicked or hovered */
+nav#mainnav {
+   -webkit-flex: 1 1 100%;
+   flex: 1 1 100%;
+}
+
+nav#mainnav ul {
+   display: none;
+   padding-top: 10px;
+}
+
+nav#mainnav ul.open {
+   display: block;
+}
+
+/* Hovering the navicon also opens the menu, but only on phones.
+   (Outside this query the hover rule would override the desktop
+   row layout and make the menu jump.) */
+@media only screen and (max-width: 640px) {
+   button#navicon:hover + ul,
+   nav#mainnav ul:hover {
+      display: block;
+   }
+}
+
+nav#mainnav a {
+   display: block;
+   color: var(--white);
+   text-decoration: none;
+   font-family: var(--heading-font);
+   padding: 10px 6px;
+   border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+nav#mainnav a:hover {
+   background-color: var(--blue-dark);
+}
+
+/* The current page is underlined, as in the wireframes */
+nav#mainnav a[aria-current="page"] {
+   text-decoration: underline;
+   text-decoration-color: var(--lavender);
+   text-decoration-thickness: 3px;
+   text-underline-offset: 6px;
+}
+
+
+/* ==========================================
+   4. Buttons and Links
+   ========================================== */
+
+a {
+   color: var(--blue);
+}
+
+a:hover {
+   color: var(--blue-dark);
+}
+
+.btn {
+   display: inline-block;
+   background-color: var(--blue);
+   border: 2px solid var(--blue);
+   border-radius: 30px;
+   color: var(--white);
+   cursor: pointer;
+   font: 600 1em var(--heading-font);
+   padding: 10px 22px;
+   text-align: center;
+   text-decoration: none;
+   transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+   background-color: var(--blue-dark);
+   border-color: var(--blue-dark);
+   color: var(--white);
+   transform: translateY(-2px);
+   box-shadow: var(--shadow);
+}
+
+.btn.outline {
+   background-color: transparent;
+   color: var(--blue);
+}
+
+.btn.outline:hover {
+   background-color: var(--blue);
+   color: var(--white);
+}
+
+.button-row {
+   display: -webkit-flex;
+   display: flex;
+   -webkit-flex-flow: row wrap;
+   flex-flow: row wrap;
+   gap: 12px;
+}
+
+
+/* ==========================================
+   5. Shared Footer
+   ========================================== */
+
+footer#sitefooter {
+   background-color: var(--black);
+   color: var(--white);
+   font-size: 0.9em;
+   padding: 22px 0;
+   text-align: center;
+}
+
+footer#sitefooter ul {
+   display: -webkit-flex;
+   display: flex;
+   -webkit-flex-flow: row wrap;
+   flex-flow: row wrap;
+   -webkit-justify-content: center;
+   justify-content: center;
+   gap: 6px 22px;
+}
+
+footer#sitefooter a {
+   color: var(--lavender);
+}
+
+footer#sitefooter a:hover {
+   color: var(--white);
+}
+
+
+/* ==========================================
+   6. Home Page
+   ========================================== */
+
+/* Welcome section with a soft lavender to white gradient */
+section#welcome {
+   background: linear-gradient(160deg, var(--lavender) 0%, var(--lavender-soft) 45%, var(--white) 100%);
+   padding: 48px 0 56px;
+   text-align: center;
+}
+
+section#welcome img.portrait {
+   width: 180px;
+   margin: 0 auto 20px;
+   border-radius: 50%;
+   border: 6px solid var(--white);
+   box-shadow: var(--shadow);
+}
+
+section#welcome h1 {
+   font-size: 2.2em;
+}
+
+section#welcome p.tagline {
+   font-family: var(--heading-font);
+   font-style: italic;
+   color: #6A4FB0;
+   font-size: 1.2em;
+   margin: 6px 0 16px;
+}
+
+section#welcome p.intro {
+   max-width: 620px;
+   margin: 0 auto 24px;
+}
+
+section#welcome .button-row {
+   -webkit-justify-content: center;
+   justify-content: center;
+}
+
+/* "Start here" cards use a CSS grid */
+div.cards {
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: 20px;
+}
+
+article.card {
+   background-color: var(--white);
+   border: 1px solid var(--lavender);
+   border-radius: var(--radius);
+   box-shadow: var(--shadow);
+   overflow: hidden;
+   transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+article.card:hover {
+   transform: translateY(-6px) rotate(-0.5deg);
+   box-shadow: 0 14px 28px rgba(43, 76, 155, 0.25);
+}
+
+article.card div.art {
+   height: 120px;
+   display: -webkit-flex;
+   display: flex;
+   -webkit-justify-content: center;
+   justify-content: center;
+   -webkit-align-items: center;
+   align-items: center;
+   background: linear-gradient(135deg, var(--blue) 0%, #6A4FB0 100%);
+}
+
+article.card div.art svg {
+   width: 64px;
+   height: 64px;
+}
+
+article.card div.body {
+   padding: 18px 20px 22px;
+}
+
+article.card p {
+   margin-bottom: 0.8em;
+}
+
+/* Working on now and latest updates sit side by side on desktop */
+div.now-updates {
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: 24px;
+}
+
+div.panel {
+   background-color: var(--white);
+   border-left: 6px solid var(--blue);
+   border-radius: var(--radius);
+   box-shadow: var(--shadow);
+   padding: 22px 24px;
+}
+
+ul.updates li {
+   padding: 8px 0;
+   border-bottom: 1px dashed var(--lavender);
+}
+
+ul.updates li:last-child {
+   border-bottom: none;
+}
+
+ul.updates time {
+   display: inline-block;
+   min-width: 130px;
+   font-weight: 700;
+   color: var(--blue);
+}
+
+/* Dog teaser band */
+section#teaser .wrap {
+   display: -webkit-flex;
+   display: flex;
+   -webkit-flex-flow: row wrap;
+   flex-flow: row wrap;
+   -webkit-align-items: center;
+   align-items: center;
+   -webkit-justify-content: space-between;
+   justify-content: space-between;
+   gap: 18px;
+   background-color: var(--lavender);
+   border-radius: var(--radius);
+   padding: 24px 28px;
+}
+
+section#teaser div.paws {
+   display: -webkit-flex;
+   display: flex;
+}
+
+section#teaser div.paws img {
+   width: 64px;
+   border-radius: 50%;
+   border: 3px solid var(--white);
+   margin-left: -14px;
+}
+
+section#teaser div.paws img:first-child {
+   margin-left: 0;
+}
+
+section#teaser h2 {
+   margin-bottom: 0.2em;
+}
+
+section#teaser p {
+   margin: 0;
+}
+
+
+/* ==========================================
+   7. About Me Page
+   ========================================== */
+
+div.about-grid {
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: 28px;
+   -webkit-align-items: start;
+   align-items: start;
+}
+
+/* Profile card */
+aside.profile {
+   background-color: var(--lavender-soft);
+   border-radius: var(--radius);
+   box-shadow: var(--shadow);
+   padding: 24px;
+   text-align: center;
+}
+
+aside.profile img {
+   width: 160px;
+   margin: 0 auto 14px;
+   border-radius: 50%;
+   border: 5px solid var(--white);
+}
+
+aside.profile p.role {
+   color: #6A4FB0;
+   font-style: italic;
+}
+
+aside.profile dl {
+   text-align: left;
+   margin: 16px 0 20px;
+}
+
+aside.profile dt {
+   font-weight: 700;
+   color: var(--blue);
+}
+
+aside.profile dd {
+   margin-bottom: 8px;
+}
+
+/* Tabs: My Story, Hobbies, My Dogs */
+div[role="tablist"] {
+   display: -webkit-flex;
+   display: flex;
+   -webkit-flex-flow: row wrap;
+   flex-flow: row wrap;
+   gap: 8px;
+   border-bottom: 3px solid var(--lavender);
+   margin-bottom: 22px;
+}
+
+div[role="tablist"] button {
+   background-color: var(--lavender-soft);
+   border: none;
+   border-radius: 10px 10px 0 0;
+   color: var(--blue);
+   cursor: pointer;
+   font: 600 1em var(--heading-font);
+   padding: 10px 18px;
+   transition: background-color 0.2s ease;
+}
+
+div[role="tablist"] button:hover {
+   background-color: var(--lavender);
+}
+
+div[role="tablist"] button[aria-selected="true"] {
+   background-color: var(--blue);
+   color: var(--white);
+}
+
+/* Without JavaScript every panel shows; with it, only the active one */
+html.js div[role="tabpanel"][hidden] {
+   display: none;
+}
+
+/* My Story reads as one column at a comfortable line length */
+div.story {
+   max-width: 70ch;
+}
+
+blockquote.why {
+   background-color: var(--lavender-soft);
+   border-left: 6px solid #6A4FB0;
+   border-radius: 0 var(--radius) var(--radius) 0;
+   margin: 10px 0 0;
+   padding: 16px 20px;
+}
+
+blockquote.why p {
+   margin: 0;
+}
+
+/* Hobby list */
+ul.hobbies {
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: 16px;
+}
+
+ul.hobbies li {
+   display: -webkit-flex;
+   display: flex;
+   -webkit-align-items: center;
+   align-items: center;
+   gap: 16px;
+   background-color: var(--white);
+   border: 1px solid var(--lavender);
+   border-radius: var(--radius);
+   padding: 16px;
+}
+
+ul.hobbies svg {
+   -webkit-flex: 0 0 56px;
+   flex: 0 0 56px;
+   height: 56px;
+}
+
+ul.hobbies p {
+   margin: 0;
+}
+
+/* Painting gallery under the hobby list */
+h3.gallery-heading {
+   margin-top: 28px;
+}
+
+div.paintings {
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: 18px;
+}
+
+div.paintings figure a {
+   display: block;
+   border-radius: var(--radius);
+   overflow: hidden;
+   box-shadow: var(--shadow);
+}
+
+div.paintings img {
+   width: 100%;
+   aspect-ratio: 4 / 3;
+   object-fit: cover;
+   transition: transform 0.4s ease;
+}
+
+div.paintings figure a:hover img {
+   transform: scale(1.05) rotate(-1deg);
+}
+
+div.paintings figcaption {
+   font-family: var(--heading-font);
+   font-weight: 600;
+   text-align: center;
+   margin-top: 8px;
+   color: var(--blue);
+}
+
+/* Dog photos: shown in a grid once the button is clicked */
+div#dogphotos {
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: 18px;
+   margin-top: 20px;
+}
+
+html.js div#dogphotos[hidden] {
+   display: none;
+}
+
+div#dogphotos figure a {
+   display: block;
+   border-radius: var(--radius);
+   overflow: hidden;
+}
+
+div#dogphotos img {
+   width: 100%;
+   -webkit-filter: saturate(0.8);
+   filter: saturate(0.8);
+   transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+div#dogphotos figure a:hover img {
+   transform: scale(1.06);
+   -webkit-filter: saturate(1.15);
+   filter: saturate(1.15);
+}
+
+div#dogphotos figcaption {
+   font-family: var(--heading-font);
+   font-weight: 600;
+   text-align: center;
+   margin-top: 8px;
+   color: var(--blue);
+}
+
+/* Lightbox: a dog photo opens larger when its link is the :target */
+div.lightbox {
+   display: none;
+   position: fixed;
+   inset: 0;
+   z-index: 200;
+   background-color: rgba(26, 26, 26, 0.85);
+   -webkit-justify-content: center;
+   justify-content: center;
+   -webkit-align-items: center;
+   align-items: center;
+   padding: 20px;
+}
+
+div.lightbox:target {
+   display: -webkit-flex;
+   display: flex;
+}
+
+div.lightbox figure {
+   max-width: 560px;
+   text-align: center;
+}
+
+div.lightbox img {
+   border-radius: var(--radius);
+   border: 6px solid var(--white);
+}
+
+div.lightbox figcaption {
+   color: var(--white);
+   font-family: var(--heading-font);
+   font-size: 1.2em;
+   margin: 10px 0;
+}
+
+div.lightbox a.close {
+   color: var(--lavender);
+}
+
+
+/* ==========================================
+   8. My Journey Page
+   ========================================== */
+
+/* Vertical timeline with a line drawn by a pseudo-element */
+ol.timeline {
+   list-style: none;
+   position: relative;
+   padding-left: 28px;
+}
+
+ol.timeline::before {
+   content: "";
+   position: absolute;
+   left: 8px;
+   top: 6px;
+   bottom: 6px;
+   width: 4px;
+   border-radius: 2px;
+   background: linear-gradient(to bottom, var(--blue), var(--lavender));
+}
+
+ol.timeline > li {
+   position: relative;
+   margin-bottom: 18px;
+}
+
+/* Dot on the line for each step */
+ol.timeline > li::before {
+   content: "";
+   position: absolute;
+   left: -27px;
+   top: 18px;
+   width: 18px;
+   height: 18px;
+   border-radius: 50%;
+   background-color: var(--white);
+   border: 4px solid var(--blue);
+}
+
+ol.timeline details {
+   background-color: var(--lavender-soft);
+   border-radius: var(--radius);
+   box-shadow: var(--shadow);
+}
+
+ol.timeline summary {
+   cursor: pointer;
+   list-style: none;
+   padding: 14px 18px;
+   font-family: var(--heading-font);
+   font-weight: 600;
+   color: var(--blue);
+}
+
+ol.timeline summary::-webkit-details-marker {
+   display: none;
+}
+
+ol.timeline summary span.years {
+   display: block;
+   font-size: 0.85em;
+   color: #6A4FB0;
+}
+
+ol.timeline summary span.hint {
+   display: block;
+   font-family: var(--body-font);
+   font-weight: 400;
+   font-size: 0.8em;
+   color: #555;
+}
+
+ol.timeline details[open] summary span.hint::after {
+   content: " (click to close)";
+}
+
+ol.timeline details:not([open]) summary span.hint::after {
+   content: " (click to expand)";
+}
+
+ol.timeline details p {
+   padding: 0 18px 16px;
+   margin: 0;
+}
+
+ul.coursework {
+   list-style: disc;
+   padding: 0 18px 16px 38px;
+}
+
+ul.coursework li {
+   -webkit-column-break-inside: avoid;
+   break-inside: avoid;
+}
+
+ol.timeline details[open] {
+   background-color: var(--lavender);
+}
+
+/* Career at a glance table */
+table.glance {
+   width: 100%;
+   border-collapse: collapse;
+   background-color: var(--white);
+   box-shadow: var(--shadow);
+   border-radius: var(--radius);
+   overflow: hidden;
+}
+
+table.glance caption {
+   caption-side: top;
+   text-align: left;
+   font-family: var(--heading-font);
+   font-weight: 600;
+   font-size: 1.15em;
+   color: var(--blue);
+   padding-bottom: 10px;
+}
+
+table.glance col.org {
+   width: 28%;
+}
+
+table.glance th, table.glance td {
+   border: 1px solid var(--lavender);
+   padding: 10px 12px;
+   text-align: left;
+   vertical-align: top;
+}
+
+table.glance thead th {
+   background-color: var(--blue);
+   color: var(--white);
+   font-family: var(--heading-font);
+}
+
+table.glance tbody tr:nth-of-type(even) {
+   background-color: var(--lavender-soft);
+}
+
+table.glance tbody th {
+   background-color: var(--lavender);
+   color: var(--blue);
+}
+
+table.glance tfoot td {
+   background-color: var(--black);
+   color: var(--white);
+   text-align: center;
+}
+
+table.glance tfoot a {
+   color: var(--lavender);
+}
+
+div.table-scroll {
+   overflow-x: auto;
+}
+
+
+/* ==========================================
+   9. Contact Page (web form)
+   ========================================== */
+
+div.contact-grid {
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: 28px;
+}
+
+form#contactform fieldset {
+   border: 2px solid var(--lavender);
+   border-radius: var(--radius);
+   padding: 20px 22px 24px;
+}
+
+form#contactform legend {
+   font-family: var(--heading-font);
+   font-weight: 600;
+   color: var(--blue);
+   padding: 0 8px;
+}
+
+form#contactform label {
+   display: block;
+   font-weight: 600;
+   margin: 14px 0 6px;
+}
+
+form#contactform input,
+form#contactform select,
+form#contactform textarea {
+   width: 100%;
+   border: 2px solid #C9BCE8;
+   border-radius: 10px;
+   font: 1em var(--body-font);
+   padding: 10px 12px;
+   background-color: var(--white);
+}
+
+form#contactform textarea {
+   min-height: 140px;
+   resize: vertical;
+}
+
+/* Validation colors only after the visitor has typed something */
+form#contactform input:not(:placeholder-shown):invalid,
+form#contactform textarea:not(:placeholder-shown):invalid {
+   border-color: #B3261E;
+   background-color: #FFF5F4;
+}
+
+form#contactform input:not(:placeholder-shown):valid,
+form#contactform textarea:not(:placeholder-shown):valid {
+   border-color: #2E7D32;
+}
+
+form#contactform p.note {
+   font-size: 0.85em;
+   color: #555;
+   margin: 6px 0 0;
+}
+
+form#contactform button {
+   margin-top: 18px;
+}
+
+div#thanks {
+   background-color: var(--lavender);
+   border-radius: var(--radius);
+   padding: 24px;
+   text-align: center;
+}
+
+html.js div#thanks[hidden] {
+   display: none;
+}
+
+aside.details {
+   background-color: var(--lavender-soft);
+   border-radius: var(--radius);
+   box-shadow: var(--shadow);
+   padding: 22px 24px;
+}
+
+aside.details dl dt {
+   font-weight: 700;
+   color: var(--blue);
+   margin-top: 10px;
+}
+
+aside.details .button-row {
+   margin-top: 20px;
+}
+
+
+/* ==========================================
+   10. Animations and Transitions
+   ========================================== */
+
+/* Sections fade in gently as they scroll into view.
+   The class "reveal" is only hidden when JavaScript is running. */
+@keyframes fadeUp {
+   from {
+      opacity: 0;
+      transform: translateY(24px);
+   }
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+html.js .reveal {
+   opacity: 0;
+}
+
+html.js .reveal.visible {
+   animation: fadeUp 0.7s ease-out forwards;
+}
+
+/* The welcome portrait floats in when the page opens */
+@keyframes popIn {
+   0%   { opacity: 0; transform: scale(0.85); }
+   70%  { opacity: 1; transform: scale(1.04); }
+   100% { opacity: 1; transform: scale(1); }
+}
+
+section#welcome img.portrait {
+   animation: popIn 0.9s ease-out;
+}
+
+
+/* ==========================================
+   11. Tablet Styles: 641px and up
+   ========================================== */
+
+@media only screen and (min-width: 641px) {
+
+   /* Menu is always visible in a row; navicon is hidden */
+   button#navicon {
+      display: none;
+   }
+
+   nav#mainnav {
+      -webkit-flex: 0 1 auto;
+      flex: 0 1 auto;
+   }
+
+   nav#mainnav ul {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-flow: row wrap;
+      flex-flow: row wrap;
+      gap: 4px;
+      padding-top: 0;
+   }
+
+   nav#mainnav a {
+      border-top: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+   }
+
+   div.cards {
+      grid-template-columns: repeat(3, 1fr);
+   }
+
+   div#dogphotos {
+      grid-template-columns: repeat(3, 1fr);
+   }
+
+   div.paintings {
+      grid-template-columns: repeat(2, 1fr);
+   }
+
+   ul.hobbies {
+      grid-template-columns: repeat(3, 1fr);
+   }
+
+   ul.hobbies li {
+      -webkit-flex-flow: column nowrap;
+      flex-flow: column nowrap;
+      text-align: center;
+   }
+
+   section#welcome h1 {
+      font-size: 2.8em;
+   }
+}
+
+
+/* ==========================================
+   12. Desktop Styles: 961px and up
+   ========================================== */
+
+@media only screen and (min-width: 961px) {
+
+   div.cards {
+      grid-template-columns: repeat(3, 1fr);
+   }
+
+   div.now-updates {
+      grid-template-columns: 1fr 1fr;
+   }
+
+   div.about-grid {
+      grid-template-columns: 300px 1fr;
+   }
+
+   aside.profile {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 110px;
+   }
+
+   /* Short coursework list flows into three columns on desktop */
+   ul.coursework {
+      -webkit-column-count: 3;
+      -moz-column-count: 3;
+      column-count: 3;
+      -webkit-column-gap: 24px;
+      -moz-column-gap: 24px;
+      column-gap: 24px;
+      -webkit-column-rule: 1px solid #C9BCE8;
+      -moz-column-rule: 1px solid #C9BCE8;
+      column-rule: 1px solid #C9BCE8;
+   }
+
+   div.contact-grid {
+      grid-template-columns: 3fr 2fr;
+   }
+
+   div.journey-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 36px;
+      -webkit-align-items: start;
+      align-items: start;
+   }
+}
+
+
+/* ==========================================
+   13. Reduced Motion
+   ========================================== */
+
+/* Turn off animations for visitors who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+
+   *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+   }
+
+   html.js .reveal {
+      opacity: 1;
+   }
+}

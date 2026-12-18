@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!--
+      Know Widad Waters: The journey behind the resume
+
+      About Me page
+      Author: Widad Waters
+      Date:   December 18, 2026
+
+      Filename: about.html
+   -->
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>About Me | Know Widad Waters</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&amp;family=Poppins:ital,wght@0,600;0,700;1,500&amp;display=swap" rel="stylesheet" />
+   <link href="css/waterswidad_styles.css" rel="stylesheet" media="screen" />
+   <link href="css/waterswidad_print.css" rel="stylesheet" media="print" />
+   <script src="js/waterswidad_script.js" defer></script>
+</head>
+
+<body>
+   <a class="skip" href="#main">Skip to main content</a>
+
+   <header id="siteheader">
+      <div class="wrap">
+         <a class="brand" href="index.html">
+            <span class="name">Know Widad Waters</span>
+            <span class="tagline">The journey behind the resume</span>
+         </a>
+         <nav id="mainnav" aria-label="Main">
+            <button id="navicon" type="button" aria-expanded="false" aria-controls="menu"><span class="bars"></span>Menu</button>
+            <ul id="menu">
+               <li><a href="index.html">Home</a></li>
+               <li><a href="about.html" aria-current="page">About Me</a></li>
+               <li><a href="journey.html">My Journey</a></li>
+               <li><a href="contact.html">Contact</a></li>
+            </ul>
+         </nav>
+      </div>
+   </header>
+
+   <main id="main" class="band">
+      <div class="wrap about-grid">
+
+         <!-- Profile card with quick facts -->
+         <aside class="profile reveal" aria-label="Profile">
+            <img src="images/widad_waters.jpg" alt="Portrait of Widad Waters" width="160" height="160" />
+            <h1>Widad Waters</h1>
+            <p class="role">Technical Product Manager, AI</p>
+            <dl>
+               <dt>Based in</dt>
+               <dd>Pittsburgh, PA</dd>
+               <dt>Currently</dt>
+               <dd>Finishing my Associate of Applied Science in Computer Programming (May 2027)</dd>
+               <dt>Languages</dt>
+               <dd>Bilingual: Arabic and English</dd>
+               <dt>Loves</dt>
+               <dd>Reading, painting, baking desserts, and my 3 dogs</dd>
+            </dl>
+            <a class="btn" href="https://www.linkedin.com/in/widad-waters-95030620b">Connect on LinkedIn</a>
+         </aside>
+
+         <!-- Tabs: My Story, Hobbies, My Dogs -->
+         <section class="reveal" aria-labelledby="about-heading">
+            <h2 id="about-heading">About Me</h2>
+
+            <div role="tablist" aria-label="About Me sections">
+               <button type="button" role="tab" id="tab-story" aria-controls="panel-story" aria-selected="true">My Story</button>
+               <button type="button" role="tab" id="tab-hobbies" aria-controls="panel-hobbies" aria-selected="false">Hobbies</button>
+               <button type="button" role="tab" id="tab-dogs" aria-controls="panel-dogs" aria-selected="false">My Dogs</button>
+            </div>
+
+            <div role="tabpanel" id="panel-story" aria-labelledby="tab-story">
+               <div class="story">
+                  <p>I started my career in travel, first as a travel consultant and then as a research
+                     and resolution specialist. Working with product teams to find and fix bugs showed
+                     me how much I enjoy the technical side of building products.</p>
+                  <p>Since then, I have moved through operations and technical implementation into
+                     product management, where I now lead AI-powered products and integrations. I am
+                     studying computer programming to strengthen my technical foundation, and I keep
+                     expanding my AI knowledge to stay current with a field that changes constantly.</p>
+               </div>
+               <blockquote class="why">
+                  <p><strong>Why web design?</strong> Web design is part of my degree plan, but it is also
+                     something I truly care about. A website should be interesting and easy to use, so
+                     visitors can find what they need without clicking and searching every time. That is
+                     the goal behind this site.</p>
+               </blockquote>
+            </div>
+
+            <div role="tabpanel" id="panel-hobbies" aria-labelledby="tab-hobbies">
+               <ul class="hobbies">
+                  <li>
+                     <svg viewBox="0 0 56 56" fill="none" stroke="#2B4C9B" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 12c7-3 14-3 20 2v32c-6-5-13-5-20-2z" fill="#E6DDF7" />
+                        <path d="M48 12c-7-3-14-3-20 2v32c6-5 13-5 20-2z" fill="#E6DDF7" />
+                     </svg>
+                     <div>
+                        <h3>Reading books</h3>
+                        <p>A good book is my favorite way to unwind.</p>
+                     </div>
+                  </li>
+                  <li>
+                     <svg viewBox="0 0 56 56" fill="none" stroke="#2B4C9B" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M28 6C15 6 6 15 6 27s9 22 20 22c4 0 5-3 3-6s-1-6 3-6h7c8 0 11-5 11-11C50 14 40 6 28 6z" fill="#E6DDF7" />
+                        <circle cx="18" cy="22" r="3.5" fill="#2B4C9B" />
+                        <circle cx="28" cy="15" r="3.5" fill="#6A4FB0" />
+                        <circle cx="38" cy="21" r="3.5" fill="#2B4C9B" />
+                     </svg>
+                     <div>
+                        <h3>Painting</h3>
+                        <p>Painting lets me slow down and create something with my hands.</p>
+                     </div>
+                  </li>
+                  <li>
+                     <svg viewBox="0 0 56 56" fill="none" stroke="#2B4C9B" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 28h32l-4 20H16z" fill="#E6DDF7" />
+                        <path d="M10 28c0-8 6-14 18-14s18 6 18 14z" fill="#FFFFFF" />
+                        <circle cx="28" cy="10" r="3" fill="#6A4FB0" />
+                     </svg>
+                     <div>
+                        <h3>Baking desserts</h3>
+                        <p>I love trying new dessert recipes and sharing the results.</p>
+                     </div>
+                  </li>
+               </ul>
+
+               <h3 class="gallery-heading">A few of my paintings</h3>
+               <p>Acrylic on canvas. Click a painting to see it larger.</p>
+               <div class="paintings">
+                  <figure>
+                     <a href="#lb-bubble"><img src="images/painting_bubble.jpg" alt="My acrylic painting of Bubbles from The Powerpuff Girls blowing a pink bubble gum bubble on a blue background" width="900" height="795" /></a>
+                     <figcaption>Bubbles</figcaption>
+                  </figure>
+                  <figure>
+                     <a href="#lb-snail"><img src="images/painting_snail.jpg" alt="My acrylic painting of Gary the snail from SpongeBob SquarePants with a pink shell on a blue background" width="900" height="627" /></a>
+                     <figcaption>Gary</figcaption>
+                  </figure>
+               </div>
+            </div>
+
+            <div role="tabpanel" id="panel-dogs" aria-labelledby="tab-dogs">
+               <h3 id="dogs">I have 3 dogs</h3>
+               <p>Phoebe, Mena, and Rowan. Click a photo to see it larger.</p>
+               <button class="btn" type="button" data-dogs="" aria-controls="dogphotos" aria-expanded="false">See their cute faces</button>
+
+               <div id="dogphotos" hidden>
+                  <figure>
+                     <a href="#lb-phoebe"><img src="images/dog_phoebe.jpg" alt="Phoebe, a fluffy black, white and tan dog, smiling" width="800" height="800" /></a>
+                     <figcaption>Phoebe</figcaption>
+                  </figure>
+                  <figure>
+                     <a href="#lb-mena"><img src="images/dog_mena.jpg" alt="Mena, a tan and white puppy resting on an arm" width="800" height="800" /></a>
+                     <figcaption>Mena</figcaption>
+                  </figure>
+                  <figure>
+                     <a href="#lb-rowan"><img src="images/dog_rowan.jpg" alt="Rowan, a black, white and rust dog with a big smile" width="800" height="800" /></a>
+                     <figcaption>Rowan</figcaption>
+                  </figure>
+               </div>
+            </div>
+         </section>
+
+      </div>
+   </main>
+
+   <!-- Lightboxes: each opens when its id is the page :target -->
+   <div class="lightbox" id="lb-bubble">
+      <figure>
+         <img src="images/painting_bubble.jpg" alt="My acrylic painting of Bubbles from The Powerpuff Girls blowing a pink bubble gum bubble on a blue background" width="900" height="795" />
+         <figcaption>Bubbles</figcaption>
+         <a class="close" href="#panel-hobbies">Close</a>
+      </figure>
+   </div>
+   <div class="lightbox" id="lb-snail">
+      <figure>
+         <img src="images/painting_snail.jpg" alt="My acrylic painting of Gary the snail from SpongeBob SquarePants with a pink shell on a blue background" width="900" height="627" />
+         <figcaption>Gary</figcaption>
+         <a class="close" href="#panel-hobbies">Close</a>
+      </figure>
+   </div>
+   <div class="lightbox" id="lb-phoebe">
+      <figure>
+         <img src="images/dog_phoebe.jpg" alt="Phoebe, a fluffy black, white and tan dog, smiling" width="800" height="800" />
+         <figcaption>Phoebe</figcaption>
+         <a class="close" href="#dogs">Close</a>
+      </figure>
+   </div>
+   <div class="lightbox" id="lb-mena">
+      <figure>
+         <img src="images/dog_mena.jpg" alt="Mena, a tan and white puppy resting on an arm" width="800" height="800" />
+         <figcaption>Mena</figcaption>
+         <a class="close" href="#dogs">Close</a>
+      </figure>
+   </div>
+   <div class="lightbox" id="lb-rowan">
+      <figure>
+         <img src="images/dog_rowan.jpg" alt="Rowan, a black, white and rust dog with a big smile" width="800" height="800" />
+         <figcaption>Rowan</figcaption>
+         <a class="close" href="#dogs">Close</a>
+      </figure>
+   </div>
+
+   <footer id="sitefooter">
+      <ul>
+         <li>Last updated: December 2026</li>
+         <li>&copy; <span class="year">2026</span> Widad Waters</li>
+         <li><a href="https://www.linkedin.com/in/widad-waters-95030620b">LinkedIn</a></li>
+      </ul>
+   </footer>
+</body>
+</html>

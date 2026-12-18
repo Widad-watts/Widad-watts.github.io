@@ -1,0 +1,91 @@
+@charset "utf-8";
+
+/*
+   Know Widad Waters
+
+   Author:   Widad Waters
+   Date:     December 18, 2026
+
+   Filename: waterswidad_print.css
+
+   Print styles: hides navigation, buttons and decoration so
+   a printed page reads like a clean one page summary.
+*/
+
+@page {
+   size: 8.5in 11in;
+   margin: 0.6in;
+}
+
+/* Hide the parts that are only useful on screen */
+nav, button, .button-row, a.skip, section#teaser, div.lightbox,
+div[role="tablist"], form#contactform, div.art {
+   display: none !important;
+}
+
+body {
+   background: white;
+   color: black;
+   font-size: 11pt;
+}
+
+header#siteheader {
+   position: static;
+   background: none;
+   box-shadow: none;
+   border-bottom: 2pt solid black;
+}
+
+a.brand, a.brand span.tagline {
+   color: black;
+}
+
+/* Show every tab panel and every timeline step when printing */
+div[role="tabpanel"], div#dogphotos, div#thanks {
+   display: block !important;
+}
+
+details > p {
+   display: block;
+}
+
+h1, h2, h3 {
+   color: black;
+   page-break-after: avoid;
+}
+
+/* Print the address after each external link */
+a[href^="http"]::after, a[href^="mailto"]::after {
+   content: " (" attr(href) ")";
+   font-size: 9pt;
+   word-wrap: break-word;
+}
+
+a {
+   color: black;
+   text-decoration: none;
+}
+
+img, table, li, figure {
+   page-break-inside: avoid;
+}
+
+p {
+   widows: 3;
+   orphans: 3;
+}
+
+.reveal {
+   opacity: 1 !important;
+}
+
+* {
+   box-shadow: none !important;
+   text-shadow: none !important;
+}
+
+footer#sitefooter {
+   background: none;
+   color: black;
+   border-top: 1pt solid black;
+}
