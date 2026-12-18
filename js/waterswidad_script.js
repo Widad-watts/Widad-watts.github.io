@@ -32,6 +32,16 @@ window.addEventListener("DOMContentLoaded", function () {
       });
    }
 
+   /* Header gets a deeper shadow once the page is scrolled */
+   var header = document.getElementById("siteheader");
+   if (header) {
+      var onScroll = function () {
+         header.classList.toggle("scrolled", window.scrollY > 8);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+   }
+
    /* Current year in the footer copyright */
    var years = document.querySelectorAll(".year");
    for (var i = 0; i < years.length; i++) {
